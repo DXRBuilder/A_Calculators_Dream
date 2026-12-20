@@ -39,14 +39,34 @@
                     <input class="w-full bg-transparent text-zinc-100 border border-zinc-700 text-sm rounded-md px-3 py-3 [appearance:textfield]" type="number" id="c" step="any"></input>
                 </div>
             </div>
-            <button type="button" class="w-full bg-red-600 text-white text-xl font-bold rounded-md py-4 mt-6">Calculate</button>
+            <button type="button" id="quadraticcalc" class="w-full bg-red-600 text-white text-xl font-bold rounded-md py-4 mt-6">Calculate</button>
             <div class="border border-zinc-700 w-full rounded-md p-4 mt-6">
                 <h4 class="text-zinc-400 text-m px-2">Result</h4>
                 <div class="bg-transparent">
-                    <p class="text-red-500 font-semibold text-3xl px-2">x=2</p>
-                    <p class="text-red-500 font-semibold text-3xl px-2">x=4</p>
+                    <p id="result1" class="text-red-500 font-semibold text-3xl px-2"></p>
+                    <p id="result2" class="text-red-500 font-semibold text-3xl px-2"></p>
                 </div>
             </div>
         </div>
+        <script>
+            const b = document.getElementById("quadraticcalc");
+            b.addEventListener("click", function(){
+                const a =document.getElementById("a").valueAsNumber;
+                const b =document.getElementById("b").valueAsNumber;
+                const c =document.getElementById("c").valueAsNumber;
+                const discriminant = b*b-4*a*c;
+                if (discriminant < 0){
+                    const Real = -b/(2*a);
+                    const Imaginary = Math.sqrt(-discriminant)/Math.abs(2*a);
+                    document.getElementById("result1").textContent=`x = ${Real}+${Imaginary.toFixed(2)}i`;
+                    document.getElementById("result2").textContent=`x = ${Real}-${Imaginary.toFixed(2)}i`;
+                    return;
+                };
+                const root1 = (-b + Math.sqrt(discriminant))/(2*a);
+                const root2 = (-b - Math.sqrt(discriminant))/(2*a);
+                document.getElementById("result1").textContent="x = "+ root1
+                document.getElementById("result2").textContent="x = "+ root2
+            });
+        </script>
     </body>
 </html>
