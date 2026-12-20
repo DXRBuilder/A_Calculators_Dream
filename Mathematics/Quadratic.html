@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Quadratics</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+
+    <body class="bg-zinc-950">
+        <br></br>
+        <br></br>
+        <br></br>
+
+        <h1 class="text-7xl text-center font-black text-red-500 tracking-tight drop-shadow-[0_0_20px_#ef444450]">Quadratics</h1>
+        <br>
+        <h2 class="text-4xl text-center font-black text-red-500 tracking-tight drop-shadow-[0_0_20px_#ef444450]"><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></h2>
+        <br>
+        <p class="text-center text-zinc-400 text-xl">Find the roots of a quadratic equation</p>
+
+        <br></br>
+        
+        <div class="border p-6 border-zinc-500 rounded-lg max-w-3xl mx-auto">
+            <h3 class="text-zinc-50 text-2xl font-bold drop-shadow-[0_0_90px_white] px-3 py-1">Calculate</h3>
+            <p class="text-zinc-100 text-l font-semibold px-3 py-1">Solve For</p>
+            <select class="border border-zinc-700 bg-zinc-950 text-zinc-100 text-sm rounded-md w-full px-3 py-2 ml-2">
+                <option>Roots of x</option>
+            </select>
+            <br></br>
+            <div class="grid grid-cols-3 gap-3">
+                <div>
+                    <label for="a" class="block mb-1 text-2xl text-zinc-300 p-1 font-['comic_sans_ms']">a</label>
+                    <input class="w-full bg-transparent text-zinc-100 border border-zinc-700 text-sm rounded-md px-3 py-3 [appearance:textfield]" type="number" id="a" step="any"></input>
+                </div>
+                <div>
+                    <label for="b" class="block mb-1 text-2xl text-zinc-300 p-1 font-['comic_sans_ms']">b</label>
+                    <input class="w-full bg-transparent text-zinc-100 border border-zinc-700 text-sm rounded-md px-3 py-3 [appearance:textfield]" type="number" id="b" step="any"></input>
+                </div>
+                <div>
+                    <label for="c" class="block mb-1 text-2xl text-zinc-300 p-1 font-['comic_sans_ms']">c</label>
+                    <input class="w-full bg-transparent text-zinc-100 border border-zinc-700 text-sm rounded-md px-3 py-3 [appearance:textfield]" type="number" id="c" step="any"></input>
+                </div>
+            </div>
+            <button type="button" class="w-full bg-red-600 text-white text-xl font-bold rounded-md py-4 mt-6">Calculate</button>
+            <div class="border border-zinc-700 w-full rounded-md p-4 mt-6">
+                <h4 class="text-zinc-400 text-m px-2">Result</h4>
+                <div class="bg-transparent">
+                    <p class="text-red-500 font-semibold text-3xl px-2">x=2</p>
+                    <p class="text-red-500 font-semibold text-3xl px-2">x=4</p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

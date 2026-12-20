@@ -32,6 +32,7 @@
 
             <template id="calc-card">
                 <article class="border border-zinc-700 p-4 text-zinc-100 rounded-lg bg-zinc-900 text-zinc-100">
+                    <p class="card-category text-xl text-zinc-400 px-2"></p>
                     <h3 class="card-title text-3xl font-bold py-2 px-2 "></h3>
                     <p class="card-formula text-3xl text-red-500 pt-3 pb-0 px-2"></p>
                 </article>
@@ -45,8 +46,9 @@
                 function newCard(title, formula, category)
                 {
                     const c = template.content.cloneNode(true);
-                    c.querySelector(".card-title").textContent = title;
-                    c.querySelector(".card-formula").innerHTML = formula;
+                    c.querySelector(".card-category").textContent = category
+                    c.querySelector(".card-title").textContent = title
+                    c.querySelector(".card-formula").innerHTML = formula
                     c.querySelector("article").dataset.category = category
                     document.getElementById("calc-grid").append(c)
                 }
@@ -55,6 +57,9 @@
                 CB.forEach((button) => {
                     button.addEventListener("click", () => {
                         const selectedCategory = button.dataset.category;
+                        CB.forEach((tab)=>{
+                            tab.setAttribute("aria-pressed", String(tab === button))
+                        });
                         const cds = document.querySelectorAll("#calc-grid article") 
                         cds.forEach(c=>{
                             c.hidden=selectedCategory!=="All" &&
@@ -65,7 +70,8 @@
 
                 // The following MathML values were given by ChatGPT.
 
-                newCard("Quadratic Formula", `<math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>`, "Mathematics")
+                // Math
+                    newCard("Quadratic Formula", `<math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>`, "Mathematics")
 
                 
             </script>
