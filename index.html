@@ -31,10 +31,11 @@
             <br>
 
             <template id="calc-card">
-                <article class="border border-zinc-700 p-4 text-zinc-100 rounded-lg bg-zinc-900 text-zinc-100">
+                <article class="border border-zinc-700 p-4 text-zinc-100 rounded-lg bg-zinc-900 text-zinc-100 relative">
                     <p class="card-category text-xl text-zinc-400 px-2"></p>
                     <h3 class="card-title text-3xl font-bold py-2 px-2 "></h3>
                     <p class="card-formula text-3xl text-red-500 pt-3 pb-0 px-2"></p>
+                    <a class="card-linktoheaven absolute inset-0"></a>
                 </article>
             </template>
             <div id="calc-grid" class="mt-4 md:grid-cols-3 grid gap-4"></div>
@@ -43,13 +44,18 @@
                 const template = document.getElementById("calc-card");
                 const c = template.content.cloneNode(true);
 
-                function newCard(title, formula, category)
+                function newCard(title, formula, category, pathtoheaven)
                 {
                     const c = template.content.cloneNode(true);
                     c.querySelector(".card-category").textContent = category
                     c.querySelector(".card-title").textContent = title
                     c.querySelector(".card-formula").innerHTML = formula
                     c.querySelector("article").dataset.category = category
+                    if (pathtoheaven){
+                        const link = c.querySelector(".card-linktoheaven");
+                        link.href = pathtoheaven;
+                        link.setAttribute("aria-label", title)
+                    }
                     document.getElementById("calc-grid").append(c)
                 }
 
@@ -71,8 +77,20 @@
                 // The following MathML values were given by ChatGPT.
 
                 // Math
-                    newCard("Quadratic Formula", `<math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>`, "Mathematics")
-
+                    newCard("Quadratic Formula", `<math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>`, "Mathematics", "./Mathematics/Quadratic.html")
+                    newCard("Pythagorean Theorem", `<math><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></math>`, "Mathematics")
+                // Chemistry
+                    newCard("Find Moles", `<math><mi>n</mi><mo>=</mo><mfrac><mi>m</mi><mi>M</mi></mfrac></math>`, "Chemistry")
+                    newCard("Ideal Gas Law", `<math><mi>P</mi><mi>V</mi><mo>=</mo><mi>n</mi><mi>R</mi><mi>T</mi></math>`, "Chemistry")
+                // Physics
+                    newCard("Ohm's Law", `<math><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></math>`, "Physics")
+                    newCard("Kinetic Energy", `<math><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></math>`, "Physics")
+                // Engineering
+                    newCard("Axial Stress", `<math><mi>σ</mi><mo>=</mo><mfrac><mi>F</mi><mi>A</mi></mfrac></math>`, "Engineering")
+                    newCard("Young's Modulus", `<math><mi>E</mi><mo>=</mo><mfrac><mi>σ</mi><mi>ε</mi></mfrac></math>`, "Engineering")
+                // Computer Science
+                    newCard("CPU Execution Time", `<math><mi>t</mi><mo>=</mo><mfrac><mrow><mtext>Instructions</mtext><mo>×</mo><mi mathvariant="normal">CPI</mi></mrow><mtext>Clock rate (Hz)</mtext></mfrac></math>`, "Computer Science")
+                    newCard("Average Memory Access", `<math><mi mathvariant="normal">AMAT</mi><mo>=</mo><mi>H</mi><mo>+</mo><mi>r</mi><mo>×</mo><mi>P</mi></math>`, "Computer Science")
                 
             </script>
 
